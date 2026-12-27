@@ -33,6 +33,8 @@ struct CDHistoryView: View {
     
     @FetchRequest(fetchRequest: getHistoryFetchRequest) var CDhistory: FetchedResults<CDWorkout>
     
+    @State private var showingResetConfirmation = false
+    
     var body: some View {
         
         VStack(alignment: .leading) {
@@ -55,8 +57,8 @@ struct CDHistoryView: View {
                                 if Int(ceil(Double(item.day)/7)) == weekNumber {
                                     HStack {
                                         VStack(alignment: .leading) {
-                                            Text("Тренировка №\(item.id)")
-                                            Text("День \(item.day)")
+                                            Text("Тренировка №\(Int(item.id))")
+                                            Text("День \(Int(item.day))")
                                         }
                                         Spacer()
                                         VStack(alignment: .leading) {
@@ -67,7 +69,7 @@ struct CDHistoryView: View {
                                             }
                                             HStack {
                                                 Text("Повторения:")
-                                                Text("\(item.reps)")
+                                                Text("\(Int(item.reps))")
                                             }
                                         }
                                         
@@ -85,9 +87,18 @@ struct CDHistoryView: View {
             
             }
             
+            // Раньше одно случайное нажатие стирало весь прогресс без вопросов.
             Button("Начать сначала") {
-                DataController.deleteAllWorkouts(in: moc)
-                vm.clearProgram()
+                showingResetConfirmation = true
+            }
+            .confirmationDialog("Начать программу сначала?", isPresented: $showingResetConfirmation, titleVisibility: .visible) {
+                Button("Удалить прогресс и начать сначала", role: .destructive) {
+                    DataController.deleteAllWorkouts(in: moc)
+                    vm.clearProgram()
+                }
+                Button("Отмена", role: .cancel) {}
+            } message: {
+                Text("Вся история тренировок и стартовые данные будут удалены без возможности восстановления.")
             }
             
             
@@ -95,6 +106,9 @@ struct CDHistoryView: View {
         .padding(20)
       
         .onAppear{
+            CDhistoryKOSTYLCalculation()
+        }
+        .onChange(of: CDhistory.count) { _ in
             CDhistoryKOSTYLCalculation()
         }
     }

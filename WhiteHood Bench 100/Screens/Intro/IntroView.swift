@@ -71,18 +71,20 @@ struct IntroView: View {
                 LargeButton(title: "Начать", disabled: vmIntro.startingRepsString.isEmpty || vmIntro.startingBenchString.isEmpty || vmIntro.benchGoal.isEmpty ? true :  false) {
                     
                     if vmIntro.newStart() {
+                        // История прошлой программы стирается только сейчас — по явному
+                        // нажатию «Начать», а не при каждом показе экрана.
+                        DataController.deleteAllWorkouts(in: moc)
                         vm.applyProgramStart()
                     }
                 }
             }
             .onAppear {
-                // Prefs уже очищены через clearProgram(); здесь добиваем историю Core Data
-                // и UI-флаги, без повторного Reset() (чтобы не гоняться с applyProgramStart).
-                DataController.deleteAllWorkouts(in: moc)
+                // ВАЖНО: здесь больше ничего не удаляем. Раньше onAppear стирал всю историю
+                // Core Data при любом показе Intro — если Intro открывался по ошибке
+                // (например, UserDefaults ещё недоступен), прогресс терялся безвозвратно.
                 vm.addingDays = 0
                 vm.trainingDisabled = false
                 vm.trainingActivated = false
-                vm.historyKOSTYL = []
             }
     }
 }

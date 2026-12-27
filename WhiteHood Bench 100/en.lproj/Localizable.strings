@@ -1,0 +1,80 @@
+/*
+  Localizable.strings (English)
+  WhiteHood Bench 100
+
+  Ключи — исходные русские строки из кода (SwiftUI LocalizedStringKey / L()).
+*/
+
+"Главная" = "Home";
+"Прогресс" = "Progress";
+"История" = "History";
+"Ещё" = "More";
+"Загружаем данные…" = "Loading your data…";
+"Какой максимальный вес в жиме лежа сейчас?" = "What is your current max bench press?";
+"кг" = "kg";
+"На сколько повторений?" = "For how many reps?";
+"раз" = "reps";
+"Какая цель в жиме лежа?" = "What is your bench press goal?";
+"Начать" = "Start";
+"День %lld" = "Day %lld";
+"Неделя %lld" = "Week %lld";
+"Блок 1" = "Block 1";
+"Блок 2" = "Block 2";
+"Тренировка №%lld" = "Workout #%lld";
+"Потренироваться" = "Start workout";
+"Программа на 8 недель завершена. Можно начать сначала." = "The 8-week program is complete. You can start over.";
+"Между тренировками должно пройти не менее 2-х дней отдыха, чтобы организм восстановился." = "Rest at least 2 days between workouts so your body can recover.";
+"Тренировочный курс рассчитан на 2 блока по 4 недели в каждом.\n\nНа каждой неделе будет 2 тренировки с отдыхом 2-3 дня между ними.\n\nНа каждой тренировке у вас будет 3 подхода жима лежа." = "The program consists of 2 blocks of 4 weeks each.\n\nEach week has 2 workouts with 2–3 rest days between them.\n\nEach workout has 3 sets of bench press.";
+"Программа закончена!" = "Program complete!";
+"Оставить результаты" = "Keep my results";
+"Начать сначала" = "Start over";
+"8 недель прошли, а это значит, что пора подводить итоги! В начале программы ваш жим лежа составлял %.2f кг, а сейчас составляет уже %.2f кг. Поздравляем!" = "8 weeks are done — time to sum up! At the start of the program your bench press was %.2f kg, and now it is %.2f kg. Congratulations!";
+"Рабочий вес" = "Working weight";
+"План" = "Plan";
+"Факт" = "Actual";
+"**%.2f** кг" = "**%.2f** kg";
+"Количество \nповторений" = "Number of \nreps";
+"**%lld**  раз" = "**%lld**  reps";
+"Отменить" = "Cancel";
+"Сохранить" = "Save";
+"Если плановый вес сегодня идет легко, то вместо планового количества повторений можно сделать подход на максимум. Тогда приложение пересчитает нагрузку на второй блок программы." = "If the planned weight feels easy today, you can do a max-reps set instead of the planned reps. The app will then recalculate the load for the second block.";
+"%lld кг" = "%lld kg";
+"Жим на старте: " = "Starting bench: ";
+"Жим на старте (в теории): " = "Starting bench (estimated): ";
+"Жим сейчас (в теории): " = "Current bench (estimated): ";
+"Текущий Теоретический Максимум (ТТМ)" = "Current Estimated One-Rep Max (e1RM)";
+"**Бойду Эпли** и **Мэтту Бржыцки** нужны данные твоей первой тренировки для расчета текущего теоретического максимума." = "**Boyd Epley** and **Matt Brzycki** need the data from your first workout to calculate your estimated one-rep max.";
+"Формула **Эпли**" = "**Epley** formula";
+"Формула **Бржыцки**" = "**Brzycki** formula";
+"**Среднее**" = "**Average**";
+"Здесь будет отображаться история всех прошедших тренировок с информацией о весе и количестве повторений." = "Your completed workouts with weight and reps will appear here.";
+"Вес:" = "Weight:";
+"Повторения:" = "Reps:";
+"Начать программу сначала?" = "Start the program over?";
+"Удалить прогресс и начать сначала" = "Delete progress and start over";
+"Отмена" = "Cancel";
+"Вся история тренировок и стартовые данные будут удалены без возможности восстановления." = "All workout history and starting data will be permanently deleted.";
+"Результат" = "Result";
+"Картинка «до / после»: жим на старте, текущий теоретический максимум и цель." = "A before/after card: starting bench, current estimated max and goal.";
+"Напоминать о тренировке" = "Workout reminders";
+"Напоминания" = "Reminders";
+"Пришлём уведомление, когда закончатся 2 дня отдыха и можно будет выполнить следующую тренировку." = "We'll notify you when the 2 rest days are over and your next workout is available.";
+"Разборы техники жима — YouTube «Белый Капюшон»" = "Bench press technique — White Hood on YouTube";
+"Инвентарь для тренировок — kuchumov.shop" = "Training equipment — kuchumov.shop";
+"Полезное" = "Useful";
+"Начать программу сначала" = "Start the program over";
+"Версия %@" = "Version %@";
+"Мой жим лёжа: %@ кг → %@ кг (цель %@ кг) за %@ тренировок по программе «Белый Капюшон». %@" = "My bench press: %@ kg → %@ kg (goal %@ kg) after %@ workouts on the White Hood program. %@";
+"Начинаю программу «Белый Капюшон»: жим лёжа %@ кг → цель %@ кг за 8 недель. %@" = "Starting the White Hood program: bench press %@ kg → goal %@ kg in 8 weeks. %@";
+"ЖИМ ЛЁЖА · БЕЛЫЙ КАПЮШОН" = "BENCH PRESS · WHITE HOOD";
+"ДО" = "BEFORE";
+"ЦЕЛЬ" = "GOAL";
+"ПОСЛЕ" = "AFTER";
+"%@ кг (%@%%)" = "%@ kg (%@%%)";
+"Цель: %@ кг" = "Goal: %@ kg";
+"Неделя %lld из 8" = "Week %lld of 8";
+"Путь к цели: %@%%" = "Progress to goal: %@%%";
+"Мой результат в жиме лёжа" = "My bench press result";
+"Поделиться результатом" = "Share my result";
+"Пора на тренировку!" = "Time to train!";
+"Отдых закончился — сегодня можно выполнить тренировку №%@." = "Rest is over — you can do workout #%@ today.";

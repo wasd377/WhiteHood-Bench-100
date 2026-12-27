@@ -228,6 +228,9 @@ struct ProgressView: View {
                    .onAppear {
                       countAverage(CDhistory: CDhistory)
                    }
+                   .onChange(of: CDhistory.count) { _ in
+                      countAverage(CDhistory: CDhistory)
+                   }
                    }
     
                  

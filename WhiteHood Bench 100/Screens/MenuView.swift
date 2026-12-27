@@ -28,6 +28,10 @@ struct MenuView: View {
                     .tabItem {
                         Label("История", systemImage: "list.dash")
                     }
+                MoreView()
+                    .tabItem {
+                        Label("Ещё", systemImage: "ellipsis.circle")
+                    }
             }
         
     }

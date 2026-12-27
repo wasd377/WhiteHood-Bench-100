@@ -27,8 +27,8 @@ workflows:
         BUNDLE_ID: com.FGU.WHBenchPress
         XCODE_PROJECT: "WhiteHood Bench 100.xcodeproj"
         XCODE_SCHEME: "WhiteHood Bench 100"
-        # Задайте в Codemagic → Application settings → Environment variables
-        APP_STORE_APPLE_ID: $APP_STORE_APPLE_ID
+        # Apple ID приложения «Жим Лежа 100кг (Белый Капюшон)» (тот же id, что в ссылке App Store)
+        APP_STORE_APPLE_ID: 6477530082
       xcode: latest
     scripts:
       - name: Set up code signing settings on Xcode project

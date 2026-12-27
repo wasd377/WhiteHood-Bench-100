@@ -30,6 +30,15 @@
 		8280DA8B2B52C0590070D534 /* CDModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 8280DA892B52C0580070D534 /* CDModel.xcdatamodeld */; };
 		8280DA8D2B52C0AC0070D534 /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8280DA8C2B52C0AC0070D534 /* DataController.swift */; };
 		8280DA8F2B52C3040070D534 /* CDHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8280DA8E2B52C3040070D534 /* CDHistoryView.swift */; };
+		A7C0FFEE0000000000000002 /* AppSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE0000000000000001 /* AppSupport.swift */; };
+		A7C0FFEE0000000000000004 /* WorkoutReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE0000000000000003 /* WorkoutReminder.swift */; };
+		A7C0FFEE0000000000000006 /* ReviewPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE0000000000000005 /* ReviewPrompt.swift */; };
+		A7C0FFEE0000000000000008 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE0000000000000007 /* Diagnostics.swift */; };
+		A7C0FFEE000000000000000A /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE0000000000000009 /* MoreView.swift */; };
+		A7C0FFEE000000000000000C /* ShareResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE000000000000000B /* ShareResult.swift */; };
+		A7C0FFEE000000000000000E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE000000000000000D /* PrivacyInfo.xcprivacy */; };
+		A7C0FFEE0000000000000012 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE000000000000000F /* Localizable.strings */; };
+		A7C0FFEE0000000000000016 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A7C0FFEE0000000000000013 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -77,6 +86,17 @@
 		8280DA8C2B52C0AC0070D534 /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
 		8280DA8E2B52C3040070D534 /* CDHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CDHistoryView.swift; sourceTree = "<group>"; };
 		82D829D22C5A650E00C2C503 /* WhiteHood-Bench-100-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "WhiteHood-Bench-100-Info.plist"; sourceTree = SOURCE_ROOT; };
+		A7C0FFEE0000000000000001 /* AppSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSupport.swift; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000003 /* WorkoutReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReminder.swift; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000005 /* ReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPrompt.swift; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000007 /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000009 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		A7C0FFEE000000000000000B /* ShareResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareResult.swift; sourceTree = "<group>"; };
+		A7C0FFEE000000000000000D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000010 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000011 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000014 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A7C0FFEE0000000000000015 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -195,8 +215,12 @@
 			children = (
 				826D06792B19F3A200679984 /* WhiteHood_Bench_100App.swift */,
 				826961482CF862E60082935C /* Model */,
+				A7C0FFEE0000000000000017 /* Services */,
 				82D829D12C5A585A00C2C503 /* Screens */,
 				826D067F2B19F3A400679984 /* Preview Content */,
+				A7C0FFEE000000000000000F /* Localizable.strings */,
+				A7C0FFEE0000000000000013 /* InfoPlist.strings */,
+				A7C0FFEE000000000000000D /* PrivacyInfo.xcprivacy */,
 			);
 			path = "WhiteHood Bench 100";
 			sourceTree = "<group>";
@@ -237,8 +261,29 @@
 				826961452CF862C10082935C /* Main */,
 				826961442CF862A30082935C /* Content */,
 				826961432CF862940082935C /* Intro */,
+				A7C0FFEE0000000000000018 /* More */,
 			);
 			path = Screens;
+			sourceTree = "<group>";
+		};
+		A7C0FFEE0000000000000017 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A7C0FFEE0000000000000001 /* AppSupport.swift */,
+				A7C0FFEE0000000000000003 /* WorkoutReminder.swift */,
+				A7C0FFEE0000000000000005 /* ReviewPrompt.swift */,
+				A7C0FFEE0000000000000007 /* Diagnostics.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A7C0FFEE0000000000000018 /* More */ = {
+			isa = PBXGroup;
+			children = (
+				A7C0FFEE0000000000000009 /* MoreView.swift */,
+				A7C0FFEE000000000000000B /* ShareResult.swift */,
+			);
+			path = More;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -326,6 +371,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ru,
 				Base,
 			);
 			mainGroup = 826D066D2B19F3A200679984;
@@ -345,6 +391,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A7C0FFEE0000000000000012 /* Localizable.strings in Resources */,
+				A7C0FFEE0000000000000016 /* InfoPlist.strings in Resources */,
+				A7C0FFEE000000000000000E /* PrivacyInfo.xcprivacy in Resources */,
 				826D06812B19F3A400679984 /* Preview Assets.xcassets in Resources */,
 				826D067E2B19F3A400679984 /* Assets.xcassets in Resources */,
 			);
@@ -386,6 +435,12 @@
 				826D067C2B19F3A200679984 /* ContentView.swift in Sources */,
 				826D06AA2B19FAD600679984 /* ContentViewViewModel.swift in Sources */,
 				826D067A2B19F3A200679984 /* WhiteHood_Bench_100App.swift in Sources */,
+				A7C0FFEE0000000000000002 /* AppSupport.swift in Sources */,
+				A7C0FFEE0000000000000004 /* WorkoutReminder.swift in Sources */,
+				A7C0FFEE0000000000000006 /* ReviewPrompt.swift in Sources */,
+				A7C0FFEE0000000000000008 /* Diagnostics.swift in Sources */,
+				A7C0FFEE000000000000000A /* MoreView.swift in Sources */,
+				A7C0FFEE000000000000000C /* ShareResult.swift in Sources */,
 				826D06B62B207AA600679984 /* ProgressView.swift in Sources */,
 				8265F1362B5E8860001F86DF /* CDWorkout+CoreDataClass.swift in Sources */,
 				8280DA8F2B52C3040070D534 /* CDHistoryView.swift in Sources */,
@@ -423,6 +478,27 @@
 			targetProxy = 826D06912B19F3A500679984 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A7C0FFEE000000000000000F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A7C0FFEE0000000000000010 /* en */,
+				A7C0FFEE0000000000000011 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A7C0FFEE0000000000000013 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A7C0FFEE0000000000000014 /* en */,
+				A7C0FFEE0000000000000015 /* ru */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		826D06982B19F3A500679984 /* Debug */ = {
@@ -546,7 +622,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_ASSET_PATHS = "\"WhiteHood Bench 100/Preview Content\"";
 				DEVELOPMENT_TEAM = CR68PP2Z3F;
 				ENABLE_PREVIEWS = YES;
@@ -563,7 +639,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.02;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.FGU.WHBenchPress;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -584,7 +660,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_ASSET_PATHS = "\"WhiteHood Bench 100/Preview Content\"";
 				DEVELOPMENT_TEAM = CR68PP2Z3F;
 				ENABLE_PREVIEWS = YES;
@@ -601,7 +677,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.02;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.FGU.WHBenchPress;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

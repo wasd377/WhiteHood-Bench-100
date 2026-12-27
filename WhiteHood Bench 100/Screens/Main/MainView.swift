@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreData
+import StoreKit
 
 struct MainView: View {
     
@@ -17,6 +18,7 @@ struct MainView: View {
 
     @State private var hintCourseShowing = false
     @State private var showingAlert = false
+    @Environment(\.requestReview) private var requestReview
     
     static var getHistoryFetchRequest: NSFetchRequest<CDWorkout> {
             let request: NSFetchRequest<CDWorkout> = CDWorkout.fetchRequest()
@@ -99,6 +101,12 @@ struct MainView: View {
                         .font(.system(size: 14))
                         .foregroundColor(.secondary)
                         .padding([.trailing, .leading], 20)
+                    HStack {
+                        Spacer()
+                        ShareResultButton(history: Array(CDhistory), startDate: vm.startDay)
+                            .padding(.top, 8)
+                        Spacer()
+                    }
                 } else if vm.trainingDisabled {
                     Text("Между тренировками должно пройти не менее 2-х дней отдыха, чтобы организм восстановился.")
                         .multilineTextAlignment(.center)
@@ -137,17 +145,34 @@ struct MainView: View {
             .padding([.leading, .trailing, .bottom], 20)
             Spacer()
         }
-        .alert(isPresented: $showingAlert) {
-            Alert(title: Text("Программа закончена!"), message: Text("8 недель прошли, а это значит, что пора подводить итоги! В начале программы ваш жим лежа составлял \(UserDefaults.standard.double(forKey: ProgramDefaults.startBench),specifier: "%.2f") кг, а сейчас составляет уже \((vmProgress.formulaAverage),specifier: "%.2f"). Поздравляем!") , dismissButton: .default(Text("Начать сначала")) {
+        // Раньше: алерт с единственной кнопкой «Начать сначала» показывался при каждом
+        // открытии главной после 8 недель и закрыть его можно было только удалив весь прогресс.
+        .alert("Программа закончена!", isPresented: $showingAlert) {
+            Button("Оставить результаты", role: .cancel) {
+                requestReviewIfEligible(dayNumber: dayNumber)
+            }
+            Button("Начать сначала", role: .destructive) {
+                requestReviewIfEligible(dayNumber: dayNumber)
                 DataController.deleteAllWorkouts(in: moc)
                 vm.clearProgram()
-            })
-               }
+            }
+        } message: {
+            Text("8 недель прошли, а это значит, что пора подводить итоги! В начале программы ваш жим лежа составлял \(UserDefaults.standard.double(forKey: ProgramDefaults.startBench), specifier: "%.2f") кг, а сейчас составляет уже \(currentEstimatedMax, specifier: "%.2f") кг. Поздравляем!")
+        }
         .onAppear {
             vm.restCalculation(CDhistory: CDhistory, weekN: weekN, dayNumber: dayNumber)
-            if programFinished {
+            if programFinished && !UserDefaults.standard.bool(forKey: ProgramDefaults.finishAlertShown) {
+                UserDefaults.standard.set(true, forKey: ProgramDefaults.finishAlertShown)
+                ProgramBackup.save()
                 showingAlert = true
             }
+        }
+        // Пересчёт при возврате из фона (новый день) и после новой записи в истории.
+        .onChange(of: vm.today) { _ in
+            vm.restCalculation(CDhistory: CDhistory, weekN: weekN, dayNumber: dayNumber)
+        }
+        .onChange(of: CDhistory.count) { _ in
+            vm.restCalculation(CDhistory: CDhistory, weekN: weekN, dayNumber: dayNumber)
         }
         
      
@@ -156,6 +181,23 @@ struct MainView: View {
     
         
     
+    /// Теоретический максимум по последней тренировке (не зависит от того, открывали ли вкладку «Прогресс»).
+    private var currentEstimatedMax: Double {
+        guard let last = CDhistory.last(where: { $0.isDone }) else {
+            return UserDefaults.standard.double(forKey: ProgramDefaults.startBench)
+        }
+        return ProgramMath.estimatedMax(weight: last.weight, reps: Int(last.reps))
+    }
+    
+    /// Нативный запрос оценки: только после завершения программы и не чаще раза на версию.
+    private func requestReviewIfEligible(dayNumber: Int) {
+        guard ReviewPrompt.shouldRequest(completedWorkouts: CDhistory.count, dayNumber: dayNumber) else { return }
+        ReviewPrompt.markRequested()
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            requestReview()
+        }
+    }
 }
 
 struct MainView_Previews: PreviewProvider {
