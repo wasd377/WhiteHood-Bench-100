@@ -12,21 +12,27 @@ struct ContentView: View {
     
     @EnvironmentObject var vm: ContentViewViewModel
     @EnvironmentObject var vmWorkout: WorkoutViewViewModel
+    @EnvironmentObject var dataController: DataController
     
     var body: some View {
         
         NavigationView {
             VStack {
-               if vm.hasActiveProgram {
-                
-             MenuView()
-                  
+                if !vm.programStateLoaded || dataController.storeLoadFailed {
+                    // Данные устройства ещё недоступны — ничего не показываем и ничего не стираем.
+                    VStack(spacing: 12) {
+                        SwiftUI.ProgressView()
+                        Text("Загружаем данные…")
+                            .foregroundColor(.secondary)
+                    }
+                } else if vm.hasActiveProgram {
+                    MenuView()
                 } else {
                     IntroView()
-                    
                 }
             }
         }
+        .navigationViewStyle(.stack)
     }
 }
 
@@ -42,9 +48,7 @@ struct ContentView_Previews: PreviewProvider {
             .environmentObject(WorkoutViewViewModel())
             .environmentObject(ProgressViewViewModel())
             .environmentObject(IntroViewViewModel())
-        
+            .environmentObject(dataController)
             .environment(\.managedObjectContext, dataController.container.viewContext)
-          
-        
     }
 }

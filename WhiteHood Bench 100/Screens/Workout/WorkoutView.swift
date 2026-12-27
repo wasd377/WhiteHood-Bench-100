@@ -8,6 +8,7 @@
 import SwiftUI
 import Foundation
 import CoreData
+import StoreKit
 
 struct WorkoutView: View {
     
@@ -25,6 +26,7 @@ struct WorkoutView: View {
 
     @EnvironmentObject var vmWorkout : WorkoutViewViewModel
     @EnvironmentObject var vm : ContentViewViewModel
+    @Environment(\.requestReview) private var requestReview
 
     
     var trainingId : Int
@@ -120,6 +122,21 @@ struct WorkoutView: View {
                             vmWorkout.enterReps = ""
                             vmWorkout.enterWeight = ""
                             vm.trainingActivated = false
+                            ProgramBackup.save()
+                            
+                            // Считаем записи напрямую в контексте: @FetchRequest обновится только на следующем кадре.
+                            let countRequest: NSFetchRequest<CDWorkout> = CDWorkout.fetchRequest()
+                            let completed = (try? moc.count(for: countRequest)) ?? (CDhistory.count + 1)
+                            WorkoutReminder.schedule(lastWorkoutDay: dayNumber, completedWorkouts: completed)
+                            
+                            // Последняя (16-я) тренировка 8-й недели — просим оценку один раз на версию.
+                            if ReviewPrompt.shouldRequest(completedWorkouts: completed, dayNumber: dayNumber) {
+                                ReviewPrompt.markRequested()
+                                Task { @MainActor in
+                                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                                    requestReview()
+                                }
+                            }
                         } catch {
                             moc.rollback()
                             print("Failed to save workout: \(error.localizedDescription)")

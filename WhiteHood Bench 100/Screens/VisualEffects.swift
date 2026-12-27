@@ -38,13 +38,14 @@ struct LargeButton: View {
     var backgroundColor: Color
     var foregroundColor: Color
     
-    private let title: String
+    // LocalizedStringKey, чтобы заголовки кнопок переводились через Localizable.strings.
+    private let title: LocalizedStringKey
     private let action: () -> Void
     
     // It would be nice to make this into a binding.
     private let disabled: Bool
     
-    init(title: String,
+    init(title: LocalizedStringKey,
          disabled: Bool = false,
          backgroundColor: Color = Color.green,
          foregroundColor: Color = Color.white,
