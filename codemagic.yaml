@@ -18,7 +18,7 @@ workflows:
     instance_type: mac_mini_m2
     integrations:
       # Имя API-ключа из Codemagic → Team integrations → Developer Portal
-      app_store_connect: codemagic
+      app_store_connect: CodeMagic Key
     environment:
       ios_signing:
         distribution_type: app_store
